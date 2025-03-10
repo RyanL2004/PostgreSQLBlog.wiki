@@ -139,3 +139,30 @@ This cheat sheet provides an overview of the parameters you can use along the me
     _count: { role: true }
   }
   ```
+- **connect** & **disconnect**
+
+  In Prisma, the `connect` keyword is used within mutation operations to link an existing record to a relation field. Instead of creating a new record 
+  for the relation, `connect` lets you associate an already existing record using its unique identifier.
+
+**When to use `connect`:**
+
+- **Associating Existing Records:**  
+  When you want to establish a relationship between records without creating duplicate entries.
+
+- **Nested Mutations:**  
+  Useful in nested create or update operations to connect related records.
+
+**Example Usage:**
+
+Imagine you have a `Post` model related to a `User` model, and you want to associate a post with an existing user during a post creation:
+
+```js
+const newPost = await prisma.post.create({
+  data: {
+    title: "My New Post",
+    content: "Content of the post",
+    author: {
+      connect: { id: "existing-user-id" }
+    }
+  }
+});
