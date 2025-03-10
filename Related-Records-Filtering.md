@@ -46,7 +46,7 @@ When filtering on related records in Prisma, you can use the following keywords:
 
 
 
-- **is** 
+- **is** & **isNot**
 
   *Meaning:* The `is` operator is used in relation filters to check for a specific condition on a related record, or to verify whether a related record 
   exists (or is null).
